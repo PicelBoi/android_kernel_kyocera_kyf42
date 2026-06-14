@@ -1,0 +1,99 @@
+/*
+ * This software is contributed or developed by KYOCERA Corporation.
+ * (C) 2020 KYOCERA Corporation
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 and
+ * only version 2 as published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+&pm8916_chg {
+	status = "ok";
+	qcom,use-external-charger;
+};
+
+&tlmm {
+		/* SMB interrupt pin */
+		smb_int_pin {
+			smb_int_default: smb_int_default {
+				mux {
+					pins = "gpio13";
+					function ="gpio";
+				};
+				config {
+					pins = "gpio13";
+					bias-disable;           /* NO PULL */
+				};
+			};
+		};
+};
+
+&i2c_2 {
+	status ="ok";
+	smb358_otg_vreg: smb358-charger@57 {
+		compatible = "qcom,smb358-charger";
+		reg = <0x57>;
+		interrupt-parent = <&tlmm>;
+		interrupts = <13 8>;
+		pinctrl-names = "default";
+		pinctrl-0 = <&smb_int_default>;
+
+		qcom,float-voltage-mv = <4280>;
+		qcom,recharge-mv = <200>;
+		regulator-name = "smb358_otg_vreg";
+		qcom,thermal-mitigation = <900 450 200 0>;
+		qcom,fastchg-current-max-ma = <900>;
+		qcom,iterm-ma = <100>;
+
+		qcom,chg-vadc = <&pm8916_vadc>;
+		qcom,chg-adc_tm = <&pm8916_adc_tm>;
+		qcom,batt-id-vref-uv = <1800000>;
+		qcom,batt-id-rpullup-kohm = <220>;
+		vcc-i2c-supply = <&pm8916_l5>;
+		qcom,irq-gpio = <&tlmm 13 0x2008>;
+
+		qcom,bms-psy-name = "bms";
+		qcom,chg-inhibit-disabled;
+		/*
+		 * In some of designs, the battery thermistor
+		 * is only connected to the PMIC THERM pin.
+		 * In this condition, we should define 'qcom,using-pmic-therm'.
+		 */
+		qcom,using-pmic-therm;
+		qcom,hot-bat-decidegc = <500>;
+		qcom,cold-bat-decidegc = <20>;
+		qcom,bat-present-decidegc = <400>;
+		/*
+		 * Below preperties are used for enable JEITA
+		 */
+		qcom,warm-bat-decidegc = <420>;
+		qcom,cool-bat-decidegc = <120>;
+		qcom,warm-bat-ma = <450>;
+		qcom,cool-bat-ma = <450>;
+		qcom,warm-bat-mv = <4180>;
+		qcom,cool-bat-mv = <4180>;
+
+		/*
+		 * To enable charger node:
+		 * set status = "ok" and
+		 * add 'qcom,use-external-charger' to pm8909_chg node
+		 */
+		status = "ok";
+
+		qcom,using-vbat-sns;
+
+		/*
+		 * Battery care mode status
+		 */
+		oem,batt-care-mv = <4180>;
+	};
+};
+
+&usb_otg {
+	extcon = <&smb358_otg_vreg>;
+};

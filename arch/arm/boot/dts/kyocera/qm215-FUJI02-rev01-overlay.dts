@@ -1,0 +1,32 @@
+/*
+ * This software is contributed or developed by KYOCERA Corporation.
+ * (C) 2020 KYOCERA Corporation
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 and
+ * only version 2 as published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+/dts-v1/;
+/plugin/;
+
+#include "qm215-FUJI-common.dtsi"
+#include "qm215-FUJI02.dtsi"
+
+#include "./module/i2c/qm215-FUJI02-i2c-rev01.dtsi"
+#include "./module/spi/qm215-FUJI02-spi-rev01.dtsi"
+#include "./module/keys/qm215-FUJI02-keys-rev01.dtsi"
+#include "./module/keys/qm215-FUJI02-matrix-rev01.dtsi"
+#include "./module/display/qm215-FUJI02-sub_display.dtsi"
+#include "./module/camera/qm215-FUJI02-camera-rev01.dtsi"
+
+/ {
+	model = "Qualcomm Technologies, Inc. QM215 FUJI02 rev01";
+	compatible = "qcom,qm215", "kc,fuji02";
+	qcom,board-id = <0x02010005 0>;
+};

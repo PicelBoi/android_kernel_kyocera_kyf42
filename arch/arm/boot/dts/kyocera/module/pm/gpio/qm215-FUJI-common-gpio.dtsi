@@ -1,0 +1,100 @@
+/*
+ * This software is contributed or developed by KYOCERA Corporation.
+ * (C) 2020 KYOCERA Corporation
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 and
+ * only version 2 as published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+&pm8916_mpps {
+	compatible = "qcom,qpnp-pin";
+	spmi-dev-container;
+	gpio-controller;
+	label = "pm8916-mpp";
+
+	mpp@a100 { /* MPP 2 */
+		/* VCHG_MPP2 */
+		reg = <0xa100 0x100>;
+		qcom,pin-num = <2>;
+		status = "ok";
+		qcom,mode = <4>;			/* QPNP_PIN_MODE_AIN */
+		qcom,invert = <0>;			/* QPNP_PIN_INVERT_DISABLE */
+		qcom,output-type = <0>;		/* QPNP_PIN_OUT_BUF_CMOS */
+		qcom,vin-sel = <0>;			/* QPNP_PIN_VIN0 */
+		qcom,ain-route = <1>;		/* QPNP_PIN_AIN_AMUX_CH6 */
+		qcom,src-sel = <0>;			/* QPNP_PIN_SEL_FUNC_CONSTANT */
+		qcom,master-en = <1>;		/* Enable */
+	};
+
+	mpp@a300 { /* MPP 4 */
+		/* USB_THERM_MPP4 */
+		reg = <0xa300 0x100>;
+		qcom,pin-num = <4>;
+		status = "ok";
+		qcom,mode = <4>;			/* QPNP_PIN_MODE_AIN */
+		qcom,invert = <0>;			/* QPNP_PIN_INVERT_DISABLE */
+		qcom,output-type = <0>;		/* QPNP_PIN_OUT_BUF_CMOS */
+		qcom,vin-sel = <0>;			/* QPNP_PIN_VIN0 */
+		qcom,ain-route = <3>;		/* QPNP_PIN_AIN_AMUX_CH8 */
+		qcom,src-sel = <0>;			/* QPNP_PIN_SEL_FUNC_CONSTANT */
+		qcom,master-en = <1>;		/* Enable */
+	};
+};
+
+&pm8916_gpios {
+	compatible = "qcom,qpnp-pin";
+	spmi-dev-container;
+	gpio-controller;
+	label = "pm8916-gpio";
+
+	gpio@c000 { /* GPIO 1 */
+		/* UIM_BATT_ALARM */
+		reg = <0xc000 0x100>;
+		qcom,pin-num = <1>;
+		status = "ok";
+		qcom,mode = <0>;			/* QPNP_PIN_MODE_DIG_IN */
+		qcom,output-type = <0>;		/* QPNP_PIN_OUT_BUF_CMOS */
+		qcom,invert = <0>;			/* QPNP_PIN_INVERT_DISABLE */
+		qcom,pull = <5>;			/* QPNP_PIN_PULL_NO */
+		qcom,vin-sel = <3>;			/* QPNP_PIN_VIN3 */
+		qcom,out-strength = <1>;	/* QPNP_PIN_OUT_STRENGTH_LOW */
+		qcom,src-sel = <0>;			/* QPNP_PIN_SEL_FUNC_CONSTANT */
+		qcom,master-en = <1>;		/* Enable */
+	};
+
+	gpio@c100 { /* GPIO 2 */
+		/* USB_THERM_WAKE */
+		reg = <0xc100 0x100>;
+		qcom,pin-num = <2>;
+		status = "ok";
+		qcom,mode = <1>;			/* QPNP_PIN_MODE_DIG_OUT */
+		qcom,output-type = <0>;		/* QPNP_PIN_OUT_BUF_CMOS */
+		qcom,invert = <0>;			/* QPNP_PIN_INVERT_DISABLE */
+		qcom,pull = <5>;			/* QPNP_PIN_PULL_NO */
+		qcom,vin-sel = <3>;			/* QPNP_PIN_VIN3 */
+		qcom,out-strength = <1>;	/* QPNP_PIN_OUT_STRENGTH_LOW */
+		qcom,src-sel = <0>;			/* QPNP_PIN_SEL_FUNC_CONSTANT */
+		qcom,master-en = <1>;		/* Enable */
+	};
+
+	gpio@c300 { /* GPIO 4 */
+		/* N/C */
+		reg = <0xc300 0x100>;
+		qcom,pin-num = <4>;
+		status = "ok";
+		qcom,mode = <0>;			/* QPNP_PIN_MODE_DIG_IN */
+		qcom,output-type = <0>;		/* QPNP_PIN_OUT_BUF_CMOS */
+		qcom,invert = <0>;			/* QPNP_PIN_INVERT_DISABLE */
+		qcom,pull = <4>;			/* QPNP_PIN_PULL_DN */
+		qcom,vin-sel = <3>;			/* QPNP_PIN_VIN3 */
+		qcom,out-strength = <1>;	/* QPNP_PIN_OUT_STRENGTH_LOW */
+		qcom,src-sel = <0>;			/* QPNP_PIN_SEL_FUNC_CONSTANT */
+		qcom,master-en = <1>;		/* Enable */
+	};
+};

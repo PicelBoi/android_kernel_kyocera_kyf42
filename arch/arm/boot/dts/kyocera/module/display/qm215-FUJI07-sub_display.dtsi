@@ -1,0 +1,161 @@
+/*
+ * This software is contributed or developed by KYOCERA Corporation.
+ * (C) 2020 KYOCERA Corporation
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 and
+ * only version 2 as published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+#include "panel-kc-truly-14inch.dtsi"
+#include <dt-bindings/clock/msm-clocks-8952.h>
+
+&disp_ext_sub {
+	pinctrl-names = "slcd_spi_default", "slcd_spi_sleep";
+	pinctrl-0 = <&kc_sub_spi_default &kc_sub_spi_cs0_active>;
+	pinctrl-1 = <&kc_sub_spi_sleep &kc_sub_spi_cs0_sleep>;
+
+	kc,disp-ext-sub-rst-gpio = <&tlmm 63 0>;
+	kc,disp-ext-sub-spi-rs-gpio = <&tlmm 62 0>;
+	kc,disp-ext-sub-spi-cs-gpio = <&tlmm 10 0>;
+	kc,disp-ext-sub-spi-clk-gpio= <&tlmm 11 0>;
+	kc,disp-ext-sub-spi-data-gpio= <&tlmm 8 0>;
+
+//	vdd-supply = <&pm8916_l17>;
+
+	//overlay
+	kc,disp-ext-sub-on-cmd = [
+						20 02 00 00
+						10 02 00 64
+						20 02 00 01
+						10 02 13 88
+						20 02 01 00
+						10 02 00 64
+
+						01 10 E2 AB 48 60 A0 C8 40 00 B0 11 00 44 10 F1 00 64
+						10 02 75 30
+						01 01 65
+						10 02 75 30
+						01 01 66
+						10 02 75 30
+						01 01 67
+						10 02 75 30
+						01 0B 25 81 30 52 4C 1D F7 02 F6 08 94
+
+						01 10 88 00 89 00 8A 55 8B 55 8C 55 8D 55 8E 99 8F 99
+
+						01 01 2C
+						10 02 75 30
+						01 01 2E
+						10 02 75 30
+						01 01 2F
+						10 02 4E 20
+						20 02 01 01
+			];
+};
+
+&tlmm {
+	kc_sub_rst_default: kc_sub_rst_default {
+		mux {
+			pins = "gpio63";
+			function = "gpio";
+		};
+		config {
+			pins = "gpio63";
+			drive-strength = <2>;
+			bias-disable;
+			output-low;
+		};
+	};
+
+	kc_sub_spi_rs_default: kc_sub_spi_rs_default {
+		mux {
+			pins = "gpio62";
+			function = "gpio";
+		};
+		config {
+			pins = "gpio62";
+			drive-strength = <2>;
+			bias-disable;
+			output-low;
+		};
+	};
+
+	kc_sub_spi_default: kdisp_spi_default {
+		/* active state */
+		mux {
+			pins = "gpio8", "gpio11";
+			function = "blsp_spi3";
+		};
+		config {
+			pins = "gpio8", "gpio11";
+			drive-strength = <12>;
+			bias-disable;
+		};
+	};
+
+	kc_sub_spi_sleep: kc_sub_spi_sleep {
+		/* suspended state */
+		mux {
+			pins = "gpio8", "gpio11";
+				function = "gpio";
+		};
+		config {
+			pins = "gpio8", "gpio11";
+			drive-strength = <12>;
+			bias-disable;
+			output-low;
+		};
+	};
+
+	kc_sub_spi_cs0_active: kc_sub_spi_cs0_active {
+		/* active state */
+		mux {
+			pins = "gpio10";
+			function = "blsp_spi3";
+		};
+		config {
+			pins = "gpio10";
+			drive-strength = <2>;
+			bias-disable;
+		};
+	};
+
+	kc_sub_spi_cs0_sleep: kc_sub_spi_cs0_sleep {
+		/* suspended state */
+		mux {
+			pins = "gpio10";
+			function = "gpio";
+		};
+		config {
+			pins = "gpio10";
+			drive-strength = <2>;
+			bias-disable;
+			output-high;
+		};
+	};
+};
+
+
+&soc {
+	spi@78b7000 { /* BLSP1 QUP3 */
+		pinctrl-0 = <>;
+		pinctrl-1 = <>;
+
+		status = "ok";
+		disp_ext_sub@0 {
+			compatible = "disp_spi";
+			#address-cells = <1>;
+			#size-cells = <0>;
+			reg = <0>;
+			spi-max-frequency = <4500000>;
+			spi-cpha;
+			spi-cpol;
+		};
+	};
+};

@@ -1,0 +1,121 @@
+/*
+ * Copyright (c) 2019, The Linux Foundation. All rights reserved.
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 and
+ * only version 2 as published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ *
+ * This software is contributed or developed by KYOCERA Corporation.
+ * (C) 2019 KYOCERA Corporation
+ */
+&cci {
+	actuator0: qcom,actuator@0 {
+		cell-index = <0>;
+		reg = <0x18>;
+		compatible = "qcom,actuator";
+		qcom,cci-master = <0>;
+	};
+
+	eeprom0: qcom,eeprom@0 {
+		cell-index = <0>;
+		compatible = "qcom,eeprom";
+		reg = <0x20>;
+
+		cam_vio-supply = <&pm8916_l10>;
+		cam_vaf-supply = <&pm8916_l17>;
+
+		qcom,cam-vreg-name = "cam_vio", "cam_vaf";
+		qcom,cam-vreg-min-voltage = <1800000 2800000>;
+		qcom,cam-vreg-max-voltage = <1800000 2800000>;
+		qcom,cam-vreg-op-mode = <80000 100000>;
+
+		pinctrl-names = "cam_default", "cam_suspend";
+		pinctrl-0 = <&cam_sensor_rear_vdig_qm215 &cam_sensor_rear_default &cam_sensor_mclk0_default>;
+		pinctrl-1 = <&cam_sensor_rear_vdig_sleep_qm215 &cam_sensor_rear_sleep &kc_cam_sensor_mclk0_sleep>;
+
+		gpios = <&tlmm 25 0>, <&tlmm 36 0>, <&tlmm 26 0>;
+		qcom,gpio-reset = <0>;
+		qcom,gpio-vdig = <1>;
+		qcom,gpio-req-tbl-num = <0 1 2>;
+		qcom,gpio-req-tbl-flags = <0 0 1>;
+		qcom,gpio-req-tbl-label = "CAM_VDIG", "CAM_RESET0", "CAMIF_MCLK0";
+		qcom,sensor-position = <0>;
+		qcom,sensor-mode = <0>;
+		qcom,cci-master = <0>;
+		status = "ok";
+		clocks = <&clock_gcc clk_mclk0_clk_src>,
+			<&clock_gcc clk_gcc_camss_mclk0_clk>;
+		clock-names = "cam_src_clk", "cam_clk";
+		qcom,clock-rates = <24000000 0>;
+	};
+
+
+	flash0: qcom,camera-flash {
+//		cell-index = <0>;
+//		reg = <0x66>;
+//		qcom,cci-master = <0>;
+//		compatible = "qcom,qm215-gpio-flash";
+//		qcom,flash-type = <2>;
+//		pinctrl-names = "cam_default", "cam_suspend";
+//		pinctrl-0 = <&kccam_flash_active>;
+//		pinctrl-1 = <&kccam_flash_sleep>;
+//		gpios = <&tlmm 33 0>,
+//			<&tlmm 94 0>,
+//			<&tlmm 95 0>;
+//		qcom,gpio-flash-reset = <0>;
+//		qcom,gpio-flash-en = <1>;
+//		qcom,gpio-flash-now = <2>;
+//		qcom,gpio-req-tbl-num = <0 1 2>;
+//		qcom,gpio-req-tbl-flags = <0 0 0>;
+//		qcom,gpio-req-tbl-label = "FLASH_RST",
+//			"FLASH_EN",
+//			"FLASH_NOW";
+//    status = "ok";
+//    qcom,max-current = <400>;
+//    qcom,max-duration = <1600>;
+	};
+
+	qcom,camera@0 {
+		cell-index = <0>;
+		compatible = "qcom,camera";
+		reg = <0x20>;
+		qcom,csiphy-sd-index = <0>;
+		qcom,csid-sd-index = <0>;
+		qcom,mount-angle = <90>;
+//		qcom,led-flash-src = <&flash0>;
+		qcom,actuator-src = <&actuator0>;
+		qcom,eeprom-src = <&eeprom0>;
+
+		cam_vio-supply = <&pm8916_l10>;
+		cam_vaf-supply = <&pm8916_l17>;
+
+		qcom,cam-vreg-name = "cam_vio", "cam_vaf";
+		qcom,cam-vreg-min-voltage = <1800000 2800000>;
+		qcom,cam-vreg-max-voltage = <1800000 2800000>;
+		qcom,cam-vreg-op-mode = <80000 100000>;
+
+		pinctrl-names = "cam_default", "cam_suspend";
+		pinctrl-0 = <&cam_sensor_rear_vdig_qm215 &cam_sensor_rear_default &cam_sensor_mclk0_default>;
+		pinctrl-1 = <&cam_sensor_rear_vdig_sleep_qm215 &cam_sensor_rear_sleep &kc_cam_sensor_mclk0_sleep>;
+
+		gpios = <&tlmm 25 0>, <&tlmm 36 0>, <&tlmm 26 0>;
+		qcom,gpio-reset = <0>;
+		qcom,gpio-vdig = <1>;
+		qcom,gpio-req-tbl-num = <0 1 2>;
+		qcom,gpio-req-tbl-flags = <0 0 1>;
+		qcom,gpio-req-tbl-label = "CAM_VDIG", "CAM_RESET0", "CAMIF_MCLK0";
+		qcom,sensor-position = <0>;
+		qcom,sensor-mode = <0>;
+		qcom,cci-master = <0>;
+		status = "ok";
+		clocks = <&clock_gcc clk_mclk0_clk_src>,
+			<&clock_gcc clk_gcc_camss_mclk0_clk>;
+		clock-names = "cam_src_clk", "cam_clk";
+		qcom,clock-rates = <24000000 0>;
+	};
+};

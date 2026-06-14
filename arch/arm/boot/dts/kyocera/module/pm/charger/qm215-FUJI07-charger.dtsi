@@ -1,0 +1,23 @@
+/*
+ * This software is contributed or developed by KYOCERA Corporation.
+ * (C) 2020 KYOCERA Corporation
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 and
+ * only version 2 as published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+&smb358_otg_vreg {
+	oem,chg_pad_enabled;
+	oem,usb_det-gpio = <&tlmm 65 0x00>;
+	oem,usb-ma = <500>;
+	oem,chg_pad_det-gpio = <&tlmm 128 0x00>;
+	oem,chg_pad-ma = <900>;
+	oem,usbin_det-gpio = <&tlmm 35 0x00>;
+	oem,dcin_det-gpio = <&tlmm 50 0x00>;
+};

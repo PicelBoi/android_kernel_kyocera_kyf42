@@ -1,0 +1,3 @@
+#include "./qm215-FUJI02-camera-pinctrl-rev01.dtsi"
+#include "./qm215-FUJI02-camera-qm215_rev01.dtsi"
+#include "./qm215-FUJI02-camera-sensor-rev01.dtsi"

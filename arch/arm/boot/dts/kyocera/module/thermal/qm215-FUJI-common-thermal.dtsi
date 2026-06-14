@@ -1,0 +1,98 @@
+/*
+ * This software is contributed or developed by KYOCERA Corporation.
+ * (C) 2020 KYOCERA Corporation
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 and
+ * only version 2 as published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+&thermal_zones {
+	apc1-cpu0-usr {
+		polling-delay = <5000>;
+	};
+
+	apc1-cpu1-usr {
+		polling-delay = <5000>;
+	};
+
+	apc1-cpu2-usr {
+		polling-delay = <5000>;
+	};
+
+	apc1-cpu3-usr {
+		polling-delay = <5000>;
+	};
+
+	gpu0-usr {
+		polling-delay = <5000>;
+	};
+};
+
+&soc {
+	thermal-zones {
+		xo-therm-step {
+			trips {
+				qm215_batt_trip0: qm215-batt-trip0 {
+					temperature = <90000>;
+				};
+				qm215_modem_trip0: qm215-modem-trip0 {
+					temperature = <90000>;
+				};
+				qm215_batt_trip1: qm215-batt-trip1 {
+					temperature = <90000>;
+				};
+				qm215_modem_trip1: qm215-modem-trip1 {
+					temperature = <90000>;
+				};
+				qm215_cpu_trip: qm215-cpu-trip {
+					temperature = <90000>;
+				};
+				qm215_gpu_trip: qm215-gpu-trip {
+					temperature = <90000>;
+				};
+				qm215_modem_trip2: qm215-modem-trip2 {
+					temperature = <90000>;
+				};
+			};
+
+			cooling-maps {
+				skin_cpu0 {
+					trip = <&qm215_cpu_trip>;
+				};
+				skin_cpu1 {
+					trip = <&qm215_cpu_trip>;
+				};
+				skin_cpu2 {
+					trip = <&qm215_cpu_trip>;
+				};
+				skin_cpu3 {
+					trip = <&qm215_cpu_trip>;
+				};
+				skin_gpu {
+					trip = <&qm215_gpu_trip>;
+				};
+				modem_lvl1 {
+					trip = <&qm215_modem_trip0>;
+				};
+				modem_lvl2 {
+					trip = <&qm215_modem_trip1>;
+				};
+				modem_lvl3 {
+					trip = <&qm215_modem_trip2>;
+				};
+				battery_lvl1 {
+					trip = <&qm215_batt_trip0>;
+				};
+				battery_lvl2 {
+					trip = <&qm215_batt_trip1>;
+				};
+			};
+		};
+	};
+};

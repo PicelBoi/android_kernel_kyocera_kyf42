@@ -1,0 +1,28 @@
+/*
+ * This software is contributed or developed by KYOCERA Corporation.
+ * (C) 2020 KYOCERA Corporation
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 and
+ * only version 2 as published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+#include "./module/bsp/ram/qm215-FUJI-common-ram.dtsi"
+#include "./module/pm/bms/qm215-FUJI-common-batterydata.dtsi"
+#include "./module/pm/bms/qm215-FUJI-common-bms.dtsi"
+#include "./module/pm/charger/qm215-FUJI-common-charger.dtsi"
+#include "./module/pm/gpio/qm215-FUJI-common-gpio.dtsi"
+#include "./module/pm/hkadc/qm215-FUJI-common-hkadc.dtsi"
+#include "./module/pm/pmic/qm215-FUJI-common-pmic.dtsi"
+#include "./module/pm/regulator/qm215-FUJI-common-regulator.dtsi"
+#include "./module/touchscreen/qm215-FUJI-common-touch.dtsi"
+#include "./module/flashdriver/emmc/qm215-FUJI-common-emmc.dtsi"
+#include "./module/flashdriver/sd/qm215-FUJI-common-sd.dtsi"
+#include "./module/audio/qm215-FUJI-common-audio.dtsi"
+#include "./module/thermal/qm215-FUJI-common-thermal.dtsi"
+#include "./module/product_img/qm215-FUJI-common-product-img.dtsi"

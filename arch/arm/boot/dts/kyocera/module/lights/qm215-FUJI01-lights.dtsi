@@ -1,0 +1,65 @@
+/*
+ * This software is contributed or developed by KYOCERA Corporation.
+ * (C) 2020 KYOCERA Corporation
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 and
+ * only version 2 as published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+&soc {
+	wled {
+		compatible = "kc_wled";
+		kc,lcd-bl-drv-en-gpio = <&tlmm 59 0>;
+		label = "wled";
+	};
+	
+	tricolor-leds {
+		compatible = "tricolor-leds";
+		tricolor {
+			status = "okay";
+			label = "tricolor";
+			linux,name = "ledinfo";
+			device-name = "leds-ledlight";
+			kc,rled-gpio = <&tlmm 87 0>;
+			kc,gled-gpio = <&tlmm 88 0>;
+			use-mdm-led;
+		};
+	};
+
+	gpio-leds {
+		compatible = "leds-sublcd-gpio";
+		status = "okay";
+		vddled-gpio = <&tlmm 85 0>;
+
+		sub-lcd-backlight {
+			gpios = <&tlmm 64 0>;
+			label = "subbacklightinfo";
+			linux,default-trigger = "none";
+			default-state = "off";
+		};
+
+		button-backlight {
+			gpios = <&tlmm 86 0>;
+			label = "button-backlight";
+			linux,default-trigger = "none";
+			default-state = "off";
+		};
+	};
+};
+
+&tlmm {
+	pri-tlmm-lines {
+		pri_tlmm_lines_sus: pri_tlmm_lines_sus {
+			config {
+				/delete-property/ drive-strength;
+				/delete-property/ bias-pull-down;
+			};
+		};
+	};
+};

@@ -1,0 +1,108 @@
+/*
+ * This software is contributed or developed by KYOCERA Corporation.
+ * (C) 2019 KYOCERA Corporation
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 and
+ * only version 2 as published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+&tlmm {
+    ko_lines {
+        ko_active: ko_active {
+            mux {
+                pins = "gpio38", "gpio39", "gpio40", "gpio124", "gpio125", "gpio126", "gpio127";
+                function = "gpio";
+            };
+            config {
+                pins = "gpio38", "gpio39", "gpio40", "gpio124", "gpio125", "gpio126", "gpio127";
+                drive-strength = <2>;
+                output-low;
+                bias-disable;
+            };
+        };
+        ko_prescan: ko_prescan {
+            mux {
+                pins = "gpio38", "gpio39", "gpio40", "gpio124", "gpio125", "gpio126", "gpio127";
+                function = "gpio";
+            };
+            config {
+                pins = "gpio38", "gpio39", "gpio40", "gpio124", "gpio125", "gpio126", "gpio127";
+                drive-strength = <2>;
+                input-enable;
+                bias-pull-up;
+            };
+        };
+    };
+};
+
+&soc {
+    matrix_keypad: matrix_keypad@0 {
+        compatible = "gpio-matrix-keypad";
+        pinctrl-names = "matrix_keypad_active","matrix_keypad_prescan";
+        pinctrl-0 = <&ko_active>;
+        pinctrl-1 = <&ko_prescan>;
+        debounce-delay-ms = <25>;
+        col-scan-delay-us = <5>;
+        gpio-activelow;
+        linux,no-autorepeat;
+        linux,wakeup;
+
+        row-gpios = <
+            &tlmm 41 0
+            &tlmm 42 0
+            &tlmm 43 0
+            &tlmm 44 0
+            &tlmm 45 0
+            &tlmm 12 0
+            &tlmm 17 0
+            &tlmm 128 0
+            &tlmm 93 0
+        >;
+
+        col-gpios = <
+            &tlmm 38 0
+            &tlmm 39 0
+            &tlmm 40 0
+            &tlmm 124 0
+            &tlmm 125 0
+            &tlmm 126 0
+            &tlmm 127 0
+        >;
+
+        linux,keymap = <
+            0x00020207	/* KEY_NUMERIC_7 */
+            0x0004020B	/* KEY_NUMERIC_POUND */
+            0x00060200	/* KEY_NUMERIC_0 */
+            0x01000205	/* KEY_NUMERIC_5 */
+            0x0101003B	/* KEY_F1 [59] */
+            0x0102003C	/* KEY_F2 [60] */
+            0x0105006C	/* KEY_DOWN [108] */
+            0x01060069	/* KEY_LEFT [105] */
+            0x02000203	/* KEY_NUMERIC_3 */
+            0x02040209	/* KEY_NUMERIC_9 */
+            0x02050067	/* KEY_UP [103] */
+            0x0206006A	/* KEY_RIGHT [106] */
+            0x030000A9	/* KEY_PHONE [169] */
+            0x03010202	/* KEY_NUMERIC_2 */
+            0x03030206	/* KEY_NUMERIC_6 */
+            0x0304003D	/* KEY_F3 [61] */
+            0x03060201	/* KEY_NUMERIC_1 */
+            0x0400003E	/* KEY_F4 [62] */
+            0x04010204	/* KEY_NUMERIC_4 */
+            0x0402001C	/* KEY_ENTER [28] */
+            0x04040163	/* KEY_CLEAR */
+            0x04050208	/* KEY_NUMERIC_8 */
+            0x05000268	/* KEY_LEFT_UP */
+            0x06000266	/* KEY_RIGHT_UP */
+            0x07000269	/* KEY_LEFT_DOWN */
+            0x08000267	/* KEY_RIGHT_DOWN */
+        >;
+    };
+};
+

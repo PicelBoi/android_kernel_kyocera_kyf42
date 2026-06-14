@@ -1,0 +1,131 @@
+/*
+ * This software is contributed or developed by KYOCERA Corporation.
+ * (C) 2020 KYOCERA Corporation
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 and
+ * only version 2 as published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+
+&soc {
+	i2c@7af5000 { /* BLSP2 QUP1 */
+		status = "ok";
+		lv5216@74 {
+			compatible = "LV5216";
+			reg = <0x74>;
+			kc,reset-gpio = <&tlmm 59 0x00>;
+			kc,keyled-gpio = <&tlmm 86 0x00>;
+			kc,subled-gpio = <&tlmm 64 0x00>;
+			kc,keyled-on-gpio = <&tlmm 0 0x00>;
+
+			lcd_backlight {
+				label = "mled";
+				linux,name = "lcd-backlight";
+			};
+			rgb {
+				label = "rgb";
+				linux,name = "ledinfo";
+			};
+			mobile-light {
+				label = "cled";
+				linux,name = "mobilelightinfo";
+			};
+			button-backlight {
+				label = "keyled";
+				linux,name = "button-backlight";
+			};
+			sub-lcd-backlight {
+				label = "sled";
+				linux,name = "subbacklightinfo";
+			};
+			aled {
+				label = "aled";
+				linux,name = "aled";
+			};
+//			guidelight_sk1 {
+//				label = "glightsk1";
+//				linux,name = "guidelight_sk1";
+//			};
+//			guidelight_sk2 {
+//				label = "glightsk2";
+//				linux,name = "guidelight_sk2";
+//			};
+//			guidelight_csk {
+//				label = "glightcsk";
+//				linux,name = "guidelight_csk";
+//			};
+		};
+	};
+};
+
+&soc {
+	kc_leds_gpio: kc_leds_gpio {
+		compatible = "kc,kc_leds_gpio";
+		//blue_support;
+		aled1: aled1 {
+			kc,name = "keyled-tel";
+			kc,sysfs_name = "aled1";
+			gpio_data = <&tlmm 37 0x00>;
+		};
+		aled2: aled2 {
+			kc,name = "keyled-add";
+			kc,sysfs_name = "aled2";
+			gpio_data = <&tlmm 98 0x00>;
+		};
+		aled3: aled3 {
+			kc,name = "keyled-ok";
+			kc,sysfs_name = "aled3";
+			gpio_data = <&tlmm 91 0x00>;
+		};
+		aled4: aled4 {
+			kc,name = "keyled-menu";
+			kc,sysfs_name = "aled4";
+			gpio_data = <&tlmm 94 0x00>;
+		};
+	};
+};
+
+
+//&soc {
+//	i2c@78b9000 { /* BLSP1 QUP5 */
+//		lv5216@74 {
+//			compatible = "LV5216_2";
+//			reg = <0x74>;
+//			kc,reset-gpio = <&msm_gpio 29 0x00>;
+//			kc,keyled-gpio = <&msm_gpio 24 0x00>;
+//			lcd_backlight {
+//				label = "mled";
+//				linux,name = "lcd-backlight";
+//			};
+//			rgb {
+//				label = "rgb";
+//				linux,name = "ledinfo";
+//			};
+//			mobile-light {
+//				label = "cled";
+//				linux,name = "mobilelightinfo";
+//			};
+//			button-backlight {
+//				label = "keyled";
+//				linux,name = "button-backlight";
+//			};
+//		};
+//	};
+//};
+
+//&tlmm {
+//	pri-tlmm-lines {
+//		pri_tlmm_lines_sus: pri_tlmm_lines_sus {
+//			config {
+//				/delete-property/ drive-strength;
+//				/delete-property/ bias-pull-down;
+//			};
+//		};
+//	};
+//};

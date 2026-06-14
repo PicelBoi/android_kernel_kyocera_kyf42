@@ -1,0 +1,71 @@
+/*
+ * This software is contributed or developed by KYOCERA Corporation.
+ * (C) 2020 KYOCERA Corporation
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 and
+ * only version 2 as published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+#include "dsi-panel-kc-st-slcd-spi.dtsi"
+#include <dt-bindings/clock/msm-clocks-8952.h>
+
+
+&disp_ext_sub {
+	pinctrl-names = "kc_sub_default";
+	pinctrl-0 = <&kc_sub_rst_default &kc_sub_spi_rs_default>;
+
+	kc,disp-ext-sub-rst-gpio = <&tlmm 63 0>;
+	kc,disp-ext-sub-spi-rs-gpio = <&tlmm 62 0>;
+	kc,disp-ext-sub-spi-cs-gpio = <&tlmm 10 0>;
+	kc,disp-ext-sub-spi-clk-gpio= <&tlmm 11 0>;
+	kc,disp-ext-sub-spi-data-gpio= <&tlmm 8 0>;
+	
+	vdd-supply = <&pm8916_l17>;
+};
+
+&tlmm {
+	kc_sub_rst_default: kc_sub_rst_default {
+		mux {
+			pins = "gpio63";
+			function = "gpio";
+		};
+		config {
+			pins = "gpio63";
+			drive-strength = <2>;
+			bias-disable;
+			output-low;
+		};
+	};
+
+	kc_sub_spi_rs_default: kc_sub_spi_rs_default {
+		mux {
+			pins = "gpio62";
+			function = "gpio";
+		};
+		config {
+			pins = "gpio62";
+			drive-strength = <4>;
+			bias-disable;
+			output-low;
+		};
+	};
+};
+
+&spi_3 {
+	status = "ok";
+	disp_ext_sub@0 {
+		compatible = "disp_spi";
+		#address-cells = <1>;
+		#size-cells = <0>;
+		reg = <0>;
+		spi-max-frequency = <4500000>;
+		spi-cpha;
+		spi-cpol;		
+	};
+};

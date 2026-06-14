@@ -1,0 +1,29 @@
+/*
+ * This software is contributed or developed by KYOCERA Corporation.
+ * (C) 2021 KYOCERA Corporation
+ */
+
+&tlmm {
+        sensor_ssc_vsensor_18 {
+                sensor_ssc_vsensor_18_default: sensor_ssc_vsensor_18_default {
+                        mux {
+                                pins = "gpio99";
+                                function = "gpio";
+                        };
+                        config {
+                                pins = "gpio99";
+                                drive-strength = <2>;
+                                output-high;
+                                bias-disable;
+                        };
+                };
+        };
+};
+
+
+&ssc_sensors {
+    pinctrl-names = "default";
+    pinctrl-0 = <&sensor_ssc_vsensor_18_default>;
+};
+
+

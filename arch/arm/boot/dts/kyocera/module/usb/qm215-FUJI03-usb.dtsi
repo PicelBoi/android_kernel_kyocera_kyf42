@@ -1,0 +1,196 @@
+/*
+ * This software is contributed or developed by KYOCERA Corporation.
+ * (C) 2020 KYOCERA Corporation
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 and
+ * only version 2 as published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+&usb_otg {
+	qcom,hsusb-otg-mode = <1>; /* peripheral only mode */
+	qcom,hsusb-otg-phy-init-seq = <0x33 0x80 0x3F 0x81 0x33 0x82 0x13 0x83 0xffffffff>;
+};
+
+&tlmm {
+	hs_det_en {
+		hs_det_en_default: hs_det_en_default {
+			mux {
+				pins = "gpio48";
+				function = "gpio";
+			};
+			config {
+				pins = "gpio48";
+				drive-strength = <2>;
+				output-low;
+				bias-disable;
+			};
+		};
+		hs_det_en_active: hs_det_en_active {
+			mux {
+				pins = "gpio48";
+				function = "gpio";
+			};
+			config {
+				pins = "gpio48";
+				drive-strength = <2>;
+				output-low;
+				bias-disable;
+			};
+		};
+		hs_det_en_suspend: hs_det_en_suspend {
+			mux {
+				pins = "gpio48";
+				function = "gpio";
+			};
+			config {
+				pins = "gpio48";
+				drive-strength = <2>;
+				bias-disable;
+			};
+		};
+	};
+
+	usbc_irq_n {
+		usbc_irq_n_default: usbc_irq_n_default {
+			mux {
+				pins = "gpio97";
+				function = "gpio";
+			};
+			config {
+				pins = "gpio97";
+				drive-strength = <2>;
+				input-debounce = <0>;
+				bias-pull-up;
+			};
+		};
+		usbc_irq_n_active: usbc_irq_n_active {
+			mux {
+				pins = "gpio97";
+				function = "gpio";
+			};
+			config {
+				pins = "gpio97";
+				drive-strength = <2>;
+				input-debounce = <0>;
+				bias-pull-up;
+			};
+		};
+		usbc_irq_n_suspend: usbc_irq_n_suspend {
+			mux {
+				pins = "gpio97";
+				function = "gpio";
+			};
+			config {
+				pins = "gpio97";
+				drive-strength = <2>;
+				input-debounce = <0>;
+				bias-pull-up;
+			};
+		};
+	};
+
+	usbsw_pon {
+		usbsw_pon_default: usbsw_pon_default {
+			mux {
+				pins = "gpio132";
+				function = "gpio";
+			};
+			config {
+				pins = "gpio132";
+				drive-strength = <2>;
+				output-high;
+				bias-disable;
+			};
+		};
+		usbsw_pon_active: usbsw_pon_active {
+			mux {
+				pins = "gpio132";
+				function = "gpio";
+			};
+			config {
+				pins = "gpio132";
+				drive-strength = <2>;
+				output-high;
+				bias-disable;
+			};
+		};
+		usbsw_pon_suspend: usbsw_pon_suspend {
+			mux {
+				pins = "gpio132";
+				function = "gpio";
+			};
+			config {
+				pins = "gpio132";
+				drive-strength = <2>;
+				output-high;
+				bias-disable;
+			};
+		};
+	};
+
+	usbc_en {
+		usbc_en_default: usbc_en_default {
+			mux {
+				pins = "gpio131";
+				function = "gpio";
+			};
+			config {
+				pins = "gpio131";
+				drive-strength = <2>;
+				output-low;
+				bias-disable;
+			};
+		};
+		usbc_en_active: usbc_en_active {
+			mux {
+				pins = "gpio131";
+				function = "gpio";
+			};
+			config {
+				pins = "gpio131";
+				drive-strength = <2>;
+				output-low;
+				bias-disable;
+			};
+		};
+		usbc_en_suspend: usbc_en_suspend {
+			mux {
+				pins = "gpio131";
+				function = "gpio";
+			};
+			config {
+				pins = "gpio131";
+				drive-strength = <2>;
+				output-high;
+				bias-disable;
+			};
+		};
+	};
+};
+
+&i2c_5 {
+	PI3A6386@41 {
+		status = "okay";
+		compatible = "kc,PI3A6386";
+		reg = <0x41>;
+		kc,swic_usbsw_pon-gpio = <&tlmm 132 0>;
+		kc,swic_hs_det-gpio = <&tlmm 48 0>;
+	};
+
+	pericom-type-c@1d {
+		compatible = "pericom,usb-type-c";
+		reg = <0x1d>;
+		vdd_io-supply = <&pm8916_l5>;
+		interrupt-parent = <&tlmm>;
+		interrupts = <97 2>;  /* TLMM 97, TRIGGER_FALLING */
+		pericom,enb-gpio = <&tlmm 131 0x0>;	/* active high */
+		pinctrl-names = "default";
+		pinctrl-0 = <&usbc_irq_n_default &usbc_en_default>;
+	};
+};

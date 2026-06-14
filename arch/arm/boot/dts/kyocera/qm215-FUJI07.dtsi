@@ -1,0 +1,28 @@
+/*
+ * This software is contributed or developed by KYOCERA Corporation.
+ * (C) 2021 KYOCERA Corporation
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 and
+ * only version 2 as published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+#include "./module/i2c/qm215-FUJI07-i2c.dtsi"
+#include "./module/keys/qm215-FUJI07-keys.dtsi"
+#include "./module/keys/qm215-FUJI07-matrix.dtsi"
+#include "./module/spi/qm215-FUJI04-spi.dtsi"
+#include "./module/vibrator/qm215-FUJI07-vibrator.dtsi"
+#include "./module/usb/qm215-FUJI07-usb.dtsi"
+#include "./module/audio/qm215-FUJI02-audio.dtsi"
+#include "./module/display/qm215-FUJI07-display.dtsi"
+#include "./module/lights/qm215-FUJI07-lights.dtsi"
+#include "./module/display/qm215-FUJI07-sub_display.dtsi"
+#include "./module/product_img/qm215-FUJI02-product-img.dtsi"
+#include "./module/flashdriver/sd/qm215_PC9117-sd.dtsi"
+#include "./module/flashdriver/emmc/qm215-FUJI00-emmc.dtsi"
+#include "./module/pm/charger/qm215-FUJI07-charger.dtsi"

@@ -1,0 +1,115 @@
+/*
+ * This software is contributed or developed by KYOCERA Corporation.
+ * (C) 2021 KYOCERA Corporation
+ *
+ * This program is free software; you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License version 2 and
+ * only version 2 as published by the Free Software Foundation.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+&soc {
+	i2c@7af5000 { /* BLSP2 QUP1 */
+		DRV2604@5a {
+			compatible = "DRV2604";
+			reg = <0x5a>;
+			oem,drv2604-rated = <0x11 0x1a 0x22 0x2a 0x33 0x3b 0x43 0x50 0x5c>;
+			oem,drv2604-clamp = <0x12 0x1c 0x25 0x2d 0x37 0x40 0x49 0x57 0x64>;
+			oem,drv2604-comp = <0x0a>;
+			oem,drv2604-bemf = <0x9e>;
+			oem,drv2604-gain = <0x89>;
+			oem,drv2604-drivetime = <0x1a>;
+			oem,drv2604-blank-idiss = <0xff>;
+			oem,drv2604-autocal-gain = <0xb9>;
+			oem,drv2604l-rated = <0x11 0x1a 0x22 0x2a 0x33 0x3b 0x43 0x50 0x5c>;
+			oem,drv2604l-clamp = <0x12 0x1c 0x25 0x2d 0x37 0x40 0x49 0x57 0x64>;
+			oem,drv2604l-comp = <0x0a>;
+			oem,drv2604l-bemf = <0x9e>;
+			oem,drv2604l-gain = <0x89>;
+			oem,drv2604l-drivetime = <0x1a>;
+			oem,drv2604l-blank-idiss = <0xff>;
+			oem,drv2604l-ext-blank-idiss = <0x0f>;
+			oem,drv2604l-autocal-gain = <0xb9>;
+			oem,vib-en-gpio = <&tlmm 17 0x00>;
+			oem,vib-intrig-gpio = <&tlmm 16 0x00>;
+			pinctrl-names = "default", "vib_enable_pin", "vib_disable_pin",
+				"vib_trig_pin", "vib_distrig_pin";
+			pinctrl-0 = <&vib_pins_default>;
+			pinctrl-1 = <&vib_pins_enable>;
+			pinctrl-2 = <&vib_pins_disable>;
+			pinctrl-3 = <&vib_pins_trig>;
+			pinctrl-4 = <&vib_pins_distrig>;
+		};
+	};
+};
+
+&tlmm {
+	vib_pins_default: vib_pins_default {
+		mux {
+			pins = "gpio17";
+			function = "gpio";
+		};
+		config {
+			pins = "gpio17";
+			drive-strength = <2>;
+			bias-disable;
+			output-high;
+		};
+	};
+
+	vib_pins_enable: vib_pins_enable {
+		mux {
+			pins = "gpio17";
+			function = "gpio";
+		};
+		config {
+			pins = "gpio17";
+			drive-strength = <2>;
+			bias-disable;
+			output-high;
+		};
+	};
+
+	vib_pins_disable: vib_pins_disable {
+		mux {
+			pins = "gpio17";
+			function = "gpio";
+		};
+		config {
+			pins = "gpio17";
+			drive-strength = <2>;
+			bias-disable;
+			output-low;
+		};
+	};
+
+	vib_pins_trig: vib_pins_trig {
+		mux {
+			pins = "gpio16";
+			function = "gpio";
+		};
+		config {
+			pins = "gpio16";
+			drive-strength = <2>;
+			bias-disable;
+			output-high;
+		};
+	};
+
+	vib_pins_distrig: vib_pins_distrig {
+		mux {
+			pins = "gpio16";
+			function = "gpio";
+		};
+		config {
+			pins = "gpio16";
+			drive-strength = <2>;
+			bias-disable;
+			output-low;
+		};
+	};
+};
